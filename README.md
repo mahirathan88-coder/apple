@@ -1,32 +1,42 @@
-# SLICE AI V1 — free starter prototype
+# SLICE AI Android wrapper (starter project)
 
-## What works now
-- Responsive browser interface for phone, tablet and desktop
-- Local task list with completion and delete
-- Starter chat commands
-- Web and Wikipedia research shortcuts
-- AI blueprint generator
-- Local browser storage; no account or API key required
-- Basic installable PWA support when hosted over HTTPS
+This Android project packages the existing public SLICE AI website in a native Android WebView shell.
 
-## What is not connected yet
-This is a functional starter prototype, not yet a full generative AI. The chat uses a small set of built-in rules. Live AI responses, automatic learning, multi-agent execution and secure task integrations need a model/API and a backend. Do not put private API keys in `index.html`.
+Website: https://mahirathan88-coder.github.io/slice-ai/
 
-## Run it locally
-1. Extract the ZIP.
-2. Open a terminal in this folder.
-3. Run `python -m http.server 8000`
-4. Open `http://localhost:8000` in your browser.
+## What this project does
+- Creates an Android launcher app named **SLICE AI**.
+- Opens the existing HTTPS SLICE AI website inside the app.
+- Enables JavaScript and DOM storage because the website uses them for its UI and local task data.
+- Opens external links in the browser.
+- Targets Android 16 (API 36), the Google Play target for new app submissions from 31 August 2026.
 
-Opening the HTML directly also works for the basic interface, but PWA installation requires localhost or HTTPS.
+## Build using GitHub Actions (no Android Studio needed on your phone)
+1. Extract this ZIP.
+2. Upload the `android` folder and the `.github` folder into the root of your existing `slice-ai` GitHub repository. The `.github/workflows/android-build.yml` file must end up at the repository path `.github/workflows/android-build.yml`.
+3. Also upload/commit the `README.md` if you want to keep these instructions in the repository.
+4. Commit the new files to the `main` branch.
+5. In GitHub, open the repository's **Actions** tab.
+6. Select **Build SLICE AI Android**.
+7. Tap **Run workflow** and confirm.
+8. Wait for the workflow to finish successfully.
+9. Open the completed workflow run and download the artifact named `SLICE-AI-Android-build`.
+10. Extract the downloaded artifact. It contains a debug APK for testing and an unsigned release AAB.
 
-## Publish free
-One beginner-friendly option is GitHub Pages:
-1. Create a GitHub repository.
-2. Upload `index.html`, `manifest.webmanifest`, and `sw.js`.
-3. In repository Settings → Pages, publish from the main branch.
-4. Open the HTTPS Pages URL on your phone or computer.
-5. On Android Chrome, use the browser menu → Install app / Add to Home screen (wording can vary).
+## Important: Play Store signing and review
+The debug APK is for testing on your own Android device. The release AAB produced here is unsigned and is **not ready to upload to Play Console**. A release signing key and secure Gradle signing configuration must be added before Play distribution. Never commit a keystore or passwords to this public repository.
 
-## Safe V2 architecture
-Use a small backend (for example, a free-tier serverless function where available) to call an AI model. Keep the API key only on the server. Add rate limits, input validation, consent before sending personal data, and approval before external actions. Model/API free tiers and availability can change; check current provider terms before choosing one.
+This first wrapper is a technical starting point, not a guarantee of Play approval. Google Play may reject apps that provide only a thin WebView of a website or have limited functionality. Before submission, add meaningful native functionality, test on real devices, provide a privacy policy and accurate Data safety/content-rating declarations, and complete Google's review requirements.
+
+The current SLICE website itself states that V1 is a local-mode prototype and is not connected to a live generative AI model. This wrapper does not add an AI backend or change that limitation.
+
+## Package details
+- Application ID: `com.sliceai.assistant`
+- App name: `SLICE AI`
+- Version: `1.0`
+- Minimum Android: Android 6.0 (API 23)
+- Target Android: Android 16 (API 36)
+
+## Source tree
+- `android/` Android application source and Gradle project
+- `.github/workflows/android-build.yml` automated build workflow
