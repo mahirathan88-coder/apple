@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a33">
+  <meta name="description" content="SLICE — your personal AI assistant workspace">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>SLICE AI</title>
+  <style>
+    :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#eef2ff;background:#0b1020}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#1b2b50,#0b1020 55%)}
+    header{padding:18px max(18px,calc((100vw - 1050px)/2));display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff18;background:#0b1020cc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
+    .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#5c8dff,#7955d9);display:grid;place-items:center;font-weight:900;font-size:19px}
+    h1{font-size:19px;margin:0}.sub{font-size:12px;color:#aab6d3;margin-top:3px}.pill{margin-left:auto;border:1px solid #4dba8b66;color:#8ce4bb;padding:6px 10px;border-radius:30px;font-size:11px}
+    main{max-width:1050px;margin:0 auto;padding:22px 16px 42px;display:grid;grid-template-columns:260px 1fr;gap:18px}
+    aside,.panel{background:#111a30dd;border:1px solid #ffffff18;border-radius:20px;padding:16px;box-shadow:0 16px 50px #0002}
+    .side-title{font-size:12px;color:#9eaccb;text-transform:uppercase;letter-spacing:.12em;margin:4px 0 12px}
+    button{border:0;border-radius:12px;padding:11px 13px;background:#29395e;color:#f5f7ff;font-weight:650;cursor:pointer}
+    button:hover{filter:brightness(1.15)}button.primary{background:linear-gradient(135deg,#557ef0,#7958d9)}
+    .nav{display:grid;gap:8px}.nav button{text-align:left;background:transparent;border:1px solid transparent}.nav button.active,.nav button:hover{background:#26375a;border-color:#ffffff18}
+    .note{font-size:12px;color:#9eaccb;line-height:1.55;margin-top:18px}
+    .maincol{display:grid;gap:16px;min-width:0}.hero{padding:20px}.hero h2{font-size:24px;margin:0 0 8px}.hero p{color:#b4bfd9;line-height:1.5;margin:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}.stat{background:#ffffff09;border:1px solid #ffffff12;border-radius:14px;padding:12px}.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:#aab6d3}
+    .panel h3{font-size:16px;margin:0 0 12px}.chatlog{height:330px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+    .bubble{max-width:88%;padding:11px 13px;border-radius:15px;line-height:1.5;font-size:14px;white-space:pre-wrap}.bot{background:#202d4a;border:1px solid #ffffff12;align-self:flex-start}.user{background:#4c67c8;align-self:flex-end}
+    .composer{display:flex;gap:8px}.composer input,.field,textarea{width:100%;background:#0b1326;border:1px solid #ffffff25;color:#eef2ff;border-radius:12px;padding:12px;font:inherit;min-width:0}
+    .composer input:focus,.field:focus,textarea:focus{outline:2px solid #6d8cff55;border-color:#7794ff}
+    .hint{font-size:11px;color:#93a2c2;margin-top:8px}.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tool{padding:14px;border-radius:14px;border:1px solid #ffffff18;background:#ffffff08;text-align:left}.tool strong{display:block;margin-bottom:5px}.tool span{font-size:12px;color:#aab6d3;font-weight:400}
+    .taskrow{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #ffffff12}.taskrow input{accent-color:#7794ff}.taskrow span{flex:1;font-size:14px}.done{text-decoration:line-through;color:#8793af}
+    .hidden{display:none!important}.section{display:grid;gap:12px}.row{display:flex;gap:8px}.row>*{flex:1}.result{background:#0b1326;border:1px solid #ffffff18;padding:13px;border-radius:12px;white-space:pre-wrap;line-height:1.5;font-size:13px;color:#dce5ff}
+    footer{text-align:center;color:#7180a2;font-size:11px;padding:8px 16px 24px}
+    @media(max-width:720px){main{grid-template-columns:1fr;padding:14px 10px 30px}aside{padding:10px}.nav{grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;font-size:12px;padding:9px 4px}.note{display:none}.stats{gap:7px}.stat{padding:9px}.stat b{font-size:17px}.tools{grid-template-columns:1fr 1fr}.chatlog{height:46vh;min-height:240px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">S</div><div><h1>SLICE AI</h1><div class="sub">Your personal intelligence workspace</div></div>
+  <div class="pill">V1 · LOCAL MODE</div>
+</header>
+<main>
+  <aside>
+    <div class="side-title">Workspace</div>
+    <div class="nav">
+      <button class="active" data-view="home">⌂ Home</button>
+      <button data-view="chat">◉ Assistant</button>
+      <button data-view="tasks">✓ Tasks</button>
+      <button data-view="research">⌕ Research</button>
+      <button data-view="builder">◇ AI Builder</button>
+    </div>
+    <p class="note">Version 1 works without an account or paid API. Your tasks and chat history stay in this browser on this device.</p>
+    <button id="clearBtn" style="width:100%;margin-top:14px;background:#38243a">Clear local data</button>
+  </aside>
+  <div class="maincol">
+    <section id="home" class="panel hero">
+      <h2>Welcome to SLICE.</h2>
+      <p>A first working foundation: chat, personal tasks, web research shortcuts and an AI project planner. This starter version runs locally and does not yet connect to a live AI model.</p>
+      <div class="stats">
+        <div class="stat"><b id="taskCount">0</b><span>Open tasks</span></div>
+        <div class="stat"><b>4</b><span>Core tools</span></div>
+        <div class="stat"><b>₹0</b><span>Starting cost</span></div>
+      </div>
+      <h3 style="margin-top:22px">Choose a tool</h3>
+      <div class="tools">
+        <button class="tool" data-go="chat"><strong>◉ Talk to SLICE</strong><span>Ask questions and get starter-mode help.</span></button>
+        <button class="tool" data-go="tasks"><strong>✓ Organise tasks</strong><span>Add and track your to-do list.</span></button>
+        <button class="tool" data-go="research"><strong>⌕ Research the web</strong><span>Open searches in your browser.</span></button>
+        <button class="tool" data-go="builder"><strong>◇ Design another AI</strong><span>Create a plan for a specialised assistant.</span></button>
+      </div>
+    </section>
+    <section id="chat" class="panel hidden">
+      <h3>Chat with SLICE</h3>
+      <div id="chatlog" class="chatlog"><div class="bubble bot">Hello! I'm SLICE in starter mode. I can help organise tasks, prepare research searches and plan an AI project. For live, open-ended AI answers, a model connection will be needed in a later version.</div></div>
+      <form id="chatForm" class="composer"><input id="chatInput" autocomplete="off" placeholder="Ask SLICE something…"><button class="primary">Send</button></form>
+      <div class="hint">Try: “help”, “add task revise physics”, “research renewable energy”, or “plan an AI for my shop”.</div>
+    </section>
+    <section id="tasks" class="panel hidden">
+      <h3>My tasks</h3>
+      <form id="taskForm" class="composer"><input id="taskInput" placeholder="Add a task…"><button class="primary">Add</button></form>
+      <div id="taskList" style="margin-top:12px"></div>
+    </section>
+    <section id="research" class="panel hidden">
+      <h3>Research assistant</h3>
+      <p class="hint" style="margin:0 0 10px">Enter a topic. SLICE will prepare searches; results open in your chosen search engine. Check sources before relying on them.</p>
+      <form id="researchForm" class="section"><input id="researchInput" class="field" placeholder="e.g. how solar panels work"><div class="row"><button class="primary" type="submit">Search the web</button><button type="button" id="wikiBtn">Search Wikipedia</button></div></form>
+      <div id="researchResult" class="result" style="margin-top:12px">Your research plan will appear here.</div>
+    </section>
+    <section id="builder" class="panel hidden">
+      <h3>AI Builder</h3>
+      <p class="hint" style="margin:0 0 12px">Describe an AI you want to create. SLICE will draft a starter specification. This designs the project; it does not automatically train or deploy another AI.</p>
+      <form id="builderForm" class="section">
+        <input id="aiName" class="field" placeholder="AI name (e.g. StudyMate)" required>
+        <input id="aiGoal" class="field" placeholder="What should it do?" required>
+        <textarea id="aiFeatures" rows="3" placeholder="Optional features, tools or limits"></textarea>
+        <button class="primary">Generate AI blueprint</button>
+      </form>
+      <div id="blueprint" class="result" style="margin-top:12px">Your blueprint will appear here.</div>
+    </section>
+  </div>
+</main>
+<footer>SLICE AI V1 · Local-first prototype · No account required</footer>
+<script>
+const $ = s => document.querySelector(s);
+const read = (k,d) => { try{return JSON.parse(localStorage.getItem(k)) ?? d}catch{return d} };
+const save = (k,v) => localStorage.setItem(k,JSON.stringify(v));
+let tasks = read('slice_tasks',[]);
+let history = read('slice_chat',[]);
+function show(view){document.querySelectorAll('main section').forEach(x=>x.classList.toggle('hidden',x.id!==view));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+function renderTasks(){ $('#taskList').innerHTML=''; tasks.forEach((t,i)=>{const row=document.createElement('label');row.className='taskrow';const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{tasks[i].done=cb.checked;save('slice_tasks',tasks);renderTasks()};const span=document.createElement('span');span.textContent=t.text;span.className=t.done?'done':'';const del=document.createElement('button');del.textContent='Delete';del.type='button';del.style.padding='7px 9px';del.onclick=()=>{tasks.splice(i,1);save('slice_tasks',tasks);renderTasks()};row.append(cb,span,del);$('#taskList').append(row)});$('#taskCount').textContent=tasks.filter(t=>!t.done).length;}
+renderTasks();
+$('#taskForm').onsubmit=e=>{e.preventDefault();const v=$('#taskInput').value.trim();if(!v)return;tasks.push({text:v,done:false});save('slice_tasks',tasks);$('#taskInput').value='';renderTasks()};
+function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('#chatlog').append(el);$('#chatlog').scrollTop=$('#chatlog').scrollHeight;}
+function reply(input){
+ const s=input.trim(), l=s.toLowerCase();
+ if(l==='help'||l.includes('what can you do')) return 'I can help with four things in this starter version:\\n• Organise tasks — say “add task …”\\n• Prepare web research — say “research …”\\n• Draft an AI blueprint in AI Builder\\n• Answer simple built-in help questions.\\nA live AI model connection is a planned next step.';
+ if(l.startsWith('add task ')){const v=s.slice(9).trim();if(v){tasks.push({text:v,done:false});save('slice_tasks',tasks);renderTasks();return 'Added to your task list: '+v;} }
+ if(l.startsWith('research ')){const q=s.slice(9).trim();if(q){show('research');$('#researchInput').value=q;return 'I prepared a web research topic: '+q+'. Press “Search the web” to open results.';}}
+ if(l.includes('who are you')) return 'I am SLICE, your personal assistant prototype. My current version runs locally in your browser.';
+ if(l.includes('create')&&l.includes('ai')) return 'Open AI Builder, enter the new AI’s name and goal, and I’ll draft its blueprint.';
+ return 'I’m in starter mode, so I can’t generate a fully informed answer yet. Try “help”, add a task, or use Research / AI Builder. A secure model connection can make SLICE much more capable in V2.';
+}
+$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');const r=reply(v);addBubble(r,'bot');history.push({q:v,a:r});save('slice_chat',history);$('#chatInput').value='';};
+$('#researchForm').onsubmit=e=>{e.preventDefault();const q=$('#researchInput').value.trim();if(!q)return;$('#researchResult').textContent='Research topic: '+q+'\\nSuggested approach: compare at least three reliable sources, note publication dates, separate evidence from opinion, and record unanswered questions. Opening web search…';window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');};
+$('#wikiBtn').onclick=()=>{const q=$('#researchInput').value.trim();if(q)window.open('https://en.wikipedia.org/w/index.php?search='+encodeURIComponent(q),'_blank','noopener');};
+$('#builderForm').onsubmit=e=>{e.preventDefault();const n=$('#aiName').value.trim(),g=$('#aiGoal').value.trim(),f=$('#aiFeatures').value.trim()||'To be decided';$('#blueprint').textContent=`SLICE AI BLUEPRINT\\n\\nName: ${n}\\nMission: ${g}\\nRequested features: ${f}\\n\\nSuggested components:\\n1. User interface: responsive web app.\\n2. Intelligence: connect a language model through a secure backend.\\n3. Knowledge: add approved documents and retrieval.\\n4. Tools: give only the minimum permissions needed.\\n5. Safety: test outputs, protect personal data and require approval for external actions.\\n6. Evaluation: create sample tasks and measure accuracy.\\n\\nNext step: choose the model, hosting and tools; then implement and test a small first version.`;};
+$('#clearBtn').onclick=()=>{if(confirm('Delete SLICE tasks and chat history stored in this browser?')){localStorage.removeItem('slice_tasks');localStorage.removeItem('slice_chat');tasks=[];history=[];renderTasks();$('#chatlog').innerHTML='<div class="bubble bot">Local data cleared. Hello again!</div>';show('home');}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
